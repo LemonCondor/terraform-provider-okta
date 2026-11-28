@@ -163,9 +163,6 @@ func (r *eventHookResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 			"verification_status": schema.StringAttribute{
 				Description: "Verification status of the event hook.",
 				Computed:    true,
-				PlanModifiers: []planmodifier.String{
-					stringplanmodifier.UseStateForUnknown(),
-				},
 			},
 		},
 		Blocks: map[string]schema.Block{
@@ -212,6 +209,7 @@ func (r *eventHookResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 									"value": schema.StringAttribute{
 										Description: "The header value.",
 										Optional:    true,
+										Sensitive:   true,
 									},
 								},
 							},
@@ -226,6 +224,7 @@ func (r *eventHookResource) Schema(_ context.Context, _ resource.SchemaRequest, 
 										"value": schema.StringAttribute{
 											Description: "The value for the key",
 											Optional:    true,
+											Sensitive:   true,
 										},
 									},
 								},
@@ -387,15 +386,6 @@ func (r *eventHookResource) Read(ctx context.Context, req resource.ReadRequest, 
 							} else {
 								authSchemeModel2.Type = authSchemePrior2.Type
 							}
-							if !(authSchemeHasPrior2 && authSchemePrior2.Value.IsNull()) {
-								if v := string(authSchemeRaw2.GetValue()); v != "" || authSchemeHasPrior2 {
-									authSchemeModel2.Value = types.StringValue(v)
-								} else {
-									authSchemeModel2.Value = types.StringNull()
-								}
-							} else {
-								authSchemeModel2.Value = authSchemePrior2.Value
-							}
 							configModel1.AuthScheme = authSchemeModel2
 						}
 					}
@@ -407,11 +397,6 @@ func (r *eventHookResource) Read(ctx context.Context, req resource.ReadRequest, 
 								headersItem2.Key = types.StringValue(string(*v))
 							} else {
 								headersItem2.Key = types.StringNull()
-							}
-							if v, ok := apiItem.GetValueOk(); ok && v != nil {
-								headersItem2.Value = types.StringValue(string(*v))
-							} else {
-								headersItem2.Value = types.StringNull()
 							}
 							headersList2 = append(headersList2, *headersItem2)
 						}
@@ -714,15 +699,6 @@ func (r *eventHookResource) Create(ctx context.Context, req resource.CreateReque
 							} else {
 								authSchemeModel2.Type = authSchemePrior2.Type
 							}
-							if !(authSchemeHasPrior2 && authSchemePrior2.Value.IsNull()) {
-								if v := string(authSchemeRaw2.GetValue()); v != "" || authSchemeHasPrior2 {
-									authSchemeModel2.Value = types.StringValue(v)
-								} else {
-									authSchemeModel2.Value = types.StringNull()
-								}
-							} else {
-								authSchemeModel2.Value = authSchemePrior2.Value
-							}
 							configModel1.AuthScheme = authSchemeModel2
 						}
 					}
@@ -734,11 +710,6 @@ func (r *eventHookResource) Create(ctx context.Context, req resource.CreateReque
 								headersItem2.Key = types.StringValue(string(*v))
 							} else {
 								headersItem2.Key = types.StringNull()
-							}
-							if v, ok := apiItem.GetValueOk(); ok && v != nil {
-								headersItem2.Value = types.StringValue(string(*v))
-							} else {
-								headersItem2.Value = types.StringNull()
 							}
 							headersList2 = append(headersList2, *headersItem2)
 						}
@@ -1083,15 +1054,6 @@ func (r *eventHookResource) Update(ctx context.Context, req resource.UpdateReque
 							} else {
 								authSchemeModel2.Type = authSchemePrior2.Type
 							}
-							if !(authSchemeHasPrior2 && authSchemePrior2.Value.IsNull()) {
-								if v := string(authSchemeRaw2.GetValue()); v != "" || authSchemeHasPrior2 {
-									authSchemeModel2.Value = types.StringValue(v)
-								} else {
-									authSchemeModel2.Value = types.StringNull()
-								}
-							} else {
-								authSchemeModel2.Value = authSchemePrior2.Value
-							}
 							configModel1.AuthScheme = authSchemeModel2
 						}
 					}
@@ -1103,11 +1065,6 @@ func (r *eventHookResource) Update(ctx context.Context, req resource.UpdateReque
 								headersItem2.Key = types.StringValue(string(*v))
 							} else {
 								headersItem2.Key = types.StringNull()
-							}
-							if v, ok := apiItem.GetValueOk(); ok && v != nil {
-								headersItem2.Value = types.StringValue(string(*v))
-							} else {
-								headersItem2.Value = types.StringNull()
 							}
 							headersList2 = append(headersList2, *headersItem2)
 						}
